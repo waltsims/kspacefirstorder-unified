@@ -790,8 +790,10 @@ void Parameters::deleteStoredWisdom()
 std::string Parameters::getWisdomFileName()
 {
   std::string fileName = getCheckpointFileName();
+  const auto slash = fileName.find_last_of("/\\");
+  const auto nameStart = (slash == std::string::npos) ? 0 : slash + 1;
   const auto dot = fileName.find_last_of(".");
-  if (dot != std::string::npos)
+  if (dot != std::string::npos && dot > nameStart)
   {
     fileName.erase(dot);
   }

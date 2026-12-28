@@ -181,7 +181,7 @@ jobs:
           echo "CUDA nvcc version:"; if command -v nvcc; then nvcc --version; fi
           echo "HDF5 libs:"; ldconfig -p | grep -i hdf5 || true
   macos-openmp:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
