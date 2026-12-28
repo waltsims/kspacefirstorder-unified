@@ -218,8 +218,9 @@ jobs:
       - name: u_non_staggered regression (macOS)
         run: |
           set -euxo pipefail
-          python3 -m pip install --quiet h5py numpy
-          python3 scripts/ci-u-non-staggered-smoke.py --binary build/openmp-darwin/kspaceFirstOrder-OMP
+          python3 -m venv /tmp/ci-smoke
+          /tmp/ci-smoke/bin/pip install --quiet h5py numpy
+          /tmp/ci-smoke/bin/python scripts/ci-u-non-staggered-smoke.py --binary build/openmp-darwin/kspaceFirstOrder-OMP
 
       - name: Upload artifacts (macOS)
         uses: actions/upload-artifact@v4.3.1
