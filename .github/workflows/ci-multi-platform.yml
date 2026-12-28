@@ -60,6 +60,12 @@ jobs:
           ./kspaceFirstOrder-OMP --help > /tmp/kspaceFirstOrder-OMP-help.txt
           head -n 40 /tmp/kspaceFirstOrder-OMP-help.txt
 
+      - name: u_non_staggered regression (Linux)
+        run: |
+          set -euxo pipefail
+          sudo apt-get install -y python3-h5py python3-numpy
+          python3 scripts/ci-u-non-staggered-smoke.py --binary build/openmp-linux/kspaceFirstOrder-OMP
+
       - name: Verify static linkage (OpenMP, Linux)
         run: scripts/check-linux-binary-deps.sh build/openmp-linux/kspaceFirstOrder-OMP omp
 
@@ -175,7 +181,7 @@ jobs:
           echo "CUDA nvcc version:"; if command -v nvcc; then nvcc --version; fi
           echo "HDF5 libs:"; ldconfig -p | grep -i hdf5 || true
   macos-openmp:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -208,6 +214,13 @@ jobs:
         run: |
           set -e
           ./build/openmp-darwin/kspaceFirstOrder-OMP --help
+
+      - name: u_non_staggered regression (macOS)
+        run: |
+          set -euxo pipefail
+          python3 -m venv /tmp/ci-smoke
+          /tmp/ci-smoke/bin/pip install --quiet h5py numpy
+          /tmp/ci-smoke/bin/python scripts/ci-u-non-staggered-smoke.py --binary build/openmp-darwin/kspaceFirstOrder-OMP
 
       - name: Upload artifacts (macOS)
         uses: actions/upload-artifact@v4.3.1
@@ -593,6 +606,12 @@ jobs:
         shell: pwsh
         run: |
           & ".\build\openmp-windows\kspaceFirstOrder-OMP.exe" --help | Select-Object -First 20
+
+      - name: u_non_staggered regression (OpenMP Windows)
+        shell: pwsh
+        run: |
+          python -m pip install --quiet h5py numpy
+          python scripts/ci-u-non-staggered-smoke.py --binary build/openmp-windows/kspaceFirstOrder-OMP.exe
 
       - name: Upload artifacts (OpenMP Windows)
         if: success()
