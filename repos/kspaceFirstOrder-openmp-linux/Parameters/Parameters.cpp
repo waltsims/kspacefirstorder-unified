@@ -790,7 +790,11 @@ void Parameters::deleteStoredWisdom()
 std::string Parameters::getWisdomFileName()
 {
   std::string fileName = getCheckpointFileName();
-  fileName.erase(fileName.find_last_of("."), std::string::npos);
+  const auto dot = fileName.find_last_of(".");
+  if (dot != std::string::npos)
+  {
+    fileName.erase(dot);
+  }
 
   fileName.append(".");
   fileName.append(kFftWisdomFileExtension);
